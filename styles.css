@@ -73,7 +73,10 @@ footer h2{margin-bottom:14px}
   .intro{grid-template-columns:1fr}
   .job,.papers,.rows>div,footer{grid-template-columns:minmax(0,1fr)}
   .papers ul{border-top:0;margin-left:0;padding:8px 0 32px}
-  nav{gap:0 clamp(10px,4vw,20px)}
+  nav{gap:0 clamp(8px,4vw,20px)}
+}
+@media (max-width:385px){
+  nav{gap:0 9px;font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.track{display:none}}
