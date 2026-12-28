@@ -36,7 +36,7 @@
 
   <div class="intro wrap">
     <h1>I build robots that follow hands, voices and brain signals.</h1>
-    <p>I study mechatronics engineering at Erciyes University in Kayseri, Türkiye. I work on mobile robots, robot arms, and small spiking neural networks that read EEG. I'm open to research collaborations.</p>
+    <p>I study mechatronics engineering at Erciyes University in Kayseri, Türkiye. My thesis is a simulator for magnetic microrobots that travel through blood vessels. I'm open to research collaborations.</p>
   </div>
 
   <div class="track">
@@ -69,6 +69,22 @@
       <figure class="mid">
         <video controls muted loop playsinline preload="none" width="400" height="224" poster="assets/airtrace-outdoors.jpg" aria-label="AirTrace outdoor test, no sound"><source src="assets/airtrace-outdoors.mp4" type="video/mp4"></video>
         <figcaption>Outdoor test. The app is on the left, the robot and I are on the right.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>MicroSim</h3>
+      <p class="lead">A simulator for steering magnetic microrobots through blood vessels.</p>
+      <p>I can't put a real microrobot in a real artery, so I'm building the physics instead: magnetic fields, slow viscous flow, contact with the vessel wall, and imperfect imaging. You choose a target in the vessel, MicroSim plans a route, and a controller steers the robot there using only its estimated position.</p>
+      <p>This is my bachelor thesis and my main project. The simulator is still in development and runs without any hardware.</p>
+      <p class="made">Own physics engine, ROS 2, RViz, A* planning, particle filter. 2026 to now.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/microsim-route.jpg" aria-label="MicroSim: a microrobot follows a planned route into the upper branch of a vessel, no sound"><source src="assets/microsim-route.mp4" type="video/mp4"></video>
+        <figcaption>The robot follows its planned route into the upper branch. Filmed from my laptop screen, with glare reduced.</figcaption>
       </figure>
     </div>
   </article>
