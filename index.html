@@ -1,459 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bassem Mohamed — Mechatronics, EEG/BCI & Robotics</title>
-<meta name="description" content="Portfolio of Bassem Ashraf Ezzat Mohamed — mechatronics engineering, spiking neural networks, EEG/BCI research, and robotics.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bassem Mohamed, robotics and brain-computer interfaces</title>
+<meta name="description" content="Bassem Mohamed is a mechatronics engineering student at Erciyes University who builds robots that follow hand gestures, speech and EEG.">
+<link rel="canonical" href="https://bassemmohamed22.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bassemmohamed22.github.io/">
+<meta property="og:title" content="Bassem Mohamed, robotics and brain-computer interfaces">
+<meta property="og:description" content="Robots that follow hands, voices and brain signals. Projects, papers and CV.">
+<meta property="og:image" content="https://bassemmohamed22.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffcb05">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#work">Skip to work</a>
 
-<div class="shell">
+<div class="floor" id="top">
+  <header class="top wrap">
+    <a class="name" href="#top">Bassem Mohamed</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#papers">Papers</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/Bassem_Mohamed_CV.pdf">CV</a>
+    </nav>
+  </header>
 
-  <!-- ── Sidebar ── -->
-  <nav class="sidebar" aria-label="Site navigation">
-    <div class="sidebar-wordmark">
-      <span class="wordmark-first">Bassem Mohamed</span>
-      <span class="wordmark-accent"></span>
+  <div class="intro wrap">
+    <h1>I build robots that follow hands, voices and brain signals.</h1>
+    <p>I study mechatronics engineering at Erciyes University in Kayseri, Türkiye. I work on mobile robots, robot arms, and small spiking neural networks that read EEG. I'm open to research collaborations.</p>
+  </div>
+
+  <div class="track">
+    <canvas id="canvas" role="img" aria-label="A small two-wheeled robot seen from above, following a black line across a yellow floor."></canvas>
+    <div class="wrap controls">
+      <p class="hint"><strong>Draw a line on the floor.</strong> The robot follows it with pure pursuit, the controller I used in AirTrace.</p>
+      <p class="readout"><span>Heading error <b id="err">0°</b></span><span>Line left <b id="left">100%</b></span></p>
+      <p class="buttons"><button type="button" id="drive">Drive</button><button type="button" id="reset">Reset line</button></p>
     </div>
-    <p class="sidebar-role">Erciyes University · Kayseri, Türkiye<br>EEG/BCI researcher, robotics engineer</p>
+  </div>
+</div>
 
-    <ul class="nav-list">
-      <li><a href="#work"><span class="nav-dot"></span>Work</a></li>
-      <li><a href="#publications"><span class="nav-dot"></span>Publications</a></li>
-      <li><a href="#skills"><span class="nav-dot"></span>Skills</a></li>
-      <li><a href="#education"><span class="nav-dot"></span>Education</a></li>
+<main>
+<section id="work" class="wrap" aria-labelledby="h-work">
+  <h2 id="h-work">Work</h2>
+
+  <article class="job">
+    <div class="say">
+      <h3>AirTrace</h3>
+      <p class="lead">Draw a path in the air and the robot drives it.</p>
+      <p>Pinch your thumb and finger, trace a route, let go. A handheld phone camera tracks both your hand and the robot, and the robot follows the line you drew. There is no headset, and the robot has no wheel encoders.</p>
+      <p>At first the robot's heading was wrong by 58° on average. A flat marker seen at an angle has two plausible poses, and the solver could pick the wrong one. Checking each frame against the one before it brought the error down to 3°.</p>
+      <p class="made">ESP32 firmware in C++, OpenCV, ArUco markers, MediaPipe, PyQt5. 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <img src="assets/airtrace-app.webp" width="894" height="553" alt="The AirTrace app. A green path is drawn over a camera view of the floor, with the robot at its start. The side panel reads 68 cm remaining, heading error plus 3 degrees.">
+        <figcaption>The control app while the robot follows a seven-point path.</figcaption>
+      </figure>
+      <figure class="mid">
+        <video controls muted loop playsinline preload="none" width="400" height="224" poster="assets/airtrace-outdoors.jpg" aria-label="AirTrace outdoor test, no sound"><source src="assets/airtrace-outdoors.mp4" type="video/mp4"></video>
+        <figcaption>Outdoor test. The app is on the left, the robot and I are on the right.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>Robotic Grasping and Manipulation Competition</h3>
+      <p class="lead">Teaching a robot arm to take objects from a person's hand.</p>
+      <p>My team is preparing for the human-to-robot handover track of RGMC at ICRA 2027. I'm the main algorithm developer.</p>
+      <p>Before an arm can reach for what a camera sees, it has to know exactly where the camera is. In this clip a Universal Robots arm moves a printed calibration board through a series of poses.</p>
+      <p class="made">In preparation for ICRA 2027.</p>
+    </div>
+    <div class="see">
+      <figure class="tall">
+        <video controls muted loop playsinline preload="none" width="474" height="632" poster="assets/rgmc-calibration.jpg" aria-label="A robot arm moving a calibration board, no sound"><source src="assets/rgmc-calibration.mp4" type="video/mp4"></video>
+        <figcaption>The calibration run in the lab.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>RV-2AJ robot cell</h3>
+      <p class="lead">New control software for the lab's Mitsubishi arm.</p>
+      <p>The arm works at one station of a Festo training line. The operator panel jogs it, teaches points and runs sequences without the teach pendant. MoveIt checks each move for collisions and joint limits before the arm starts.</p>
+      <p>A Siemens S7-1200 PLC links the cell to the conveyor, and each arriving car triggers one assembly pass. Operators can also talk to it. The Turkish-speaking assistant runs offline and can never switch the servos on by itself.</p>
+      <p>Mohamed Osama Eliwa and I wrote its 59-page operator and technical manual.</p>
+      <p class="made">ROS 2, MoveIt 2, PyQt, RS-232, SCL, Ollama. 2026.</p>
+      <p><a href="https://github.com/BassemMohamed22/RV-2AJ">RV-2AJ code and documentation</a></p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="520" height="292" poster="assets/rv2aj-assembly.jpg" aria-label="The RV-2AJ robot running an assembly sequence, no sound"><source src="assets/rv2aj-assembly.mp4" type="video/mp4"></video>
+        <figcaption>The real robot running its 44-point assembly, sped up about 19 times.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>EEG drone control</h3>
+      <p class="lead">A 3,540-parameter spiking network turns imagined movement into flight commands.</p>
+      <p>SpikeNetMI decodes motor imagery from EEG. It uses an estimated 4.4 µJ per trial, about 22 times less than a matched conventional network. I connected it to PX4 as the real-time decoder, first in Gazebo, then on a quadcopter I built on an F450 frame with a Pixhawk 2.4.8.</p>
+      <p class="made">snnTorch, PyTorch, MOABB, PX4, ROS 2, Gazebo. 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="400" height="224" poster="assets/eeg-drone-simulation.jpg" aria-label="Drone simulation in Gazebo with decoder output and QGroundControl, no sound"><source src="assets/eeg-drone-simulation.mp4" type="video/mp4"></video>
+        <figcaption>Simulation: Gazebo on the left, decoder output and QGroundControl on the right.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>EEG control of a UR5e arm</h3>
+      <p class="lead">Imagine moving a hand and the robot arm moves.</p>
+      <p>A random forest reads EEG in real time and separates three states: imagining the left hand, imagining the right hand, and rest. That is only enough to drive one axis, so the keyboard switches between up and down, left and right, and forward and back. Each command moves the arm 5 cm.</p>
+      <p>We recorded our own data and built a check that rejects low-quality sessions before training. Simple moves were a first test of the control system. The goal is industrial use.</p>
+      <p class="made">Bitbrain Versatile32, Python, random forest, UR5e. Politehnica University of Timișoara, January to February 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="960" height="540" poster="assets/eeg-arm.jpg" aria-label="Bassem Mohamed, wearing an EEG cap, controls a UR5e robot arm, no sound"><source src="assets/eeg-arm.mp4" type="video/mp4"></video>
+        <figcaption>Me in the EEG cap, controlling the arm in a live lab session.</figcaption>
+      </figure>
+      <figure class="mid">
+        <svg viewBox="0 0 720 400" role="img" aria-label="Control scheme. Imagining the left hand moves the arm one way, resting keeps it still, imagining the right hand moves it the other way. The keyboard picks one of three axes: up and down, left and right, or forward and back." style="display:block;width:100%;height:auto;background:#ffcb05" font-size="25" fill="#000">
+<g font-weight="650"><text x="32" y="96">Left hand</text><text x="32" y="209">Rest</text><text x="32" y="322">Right hand</text></g>
+<g fill="none" stroke="#000" stroke-width="9"><path d="M168 88C235 88 230 78 300 78"/><path d="M100 201H288"/><path d="M182 314C240 314 235 324 300 324"/><path d="M330 100V302" stroke-width="13"/></g>
+<path d="M330 50l28 56h-56zM330 352l28-56h-56z"/><circle cx="330" cy="201" r="19" fill="#fff" stroke="#000" stroke-width="7"/>
+<g font-size="21"><text x="376" y="85">one way</text><text x="376" y="208">still</text><text x="376" y="331">the other way</text></g>
+<g font-size="21"><text x="530" y="96" font-weight="650">Keyboard</text><text x="530" y="122">picks the axis</text></g>
+<g font-size="20"><path d="M530 144h166v38H530z"/><text x="542" y="170" fill="#ffcb05" font-weight="650">Up, down</text><path d="M531.500 192.500h163v35h-163zM531.500 238.500h163v35h-163z" fill="none" stroke="#000" stroke-width="3"/><text x="542" y="217">Left, right</text><text x="542" y="263">Forward, back</text></g></svg>
+        <figcaption>How three brain states cover six directions.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>Indoor navigation with one camera</h3>
+      <p class="lead">A mobile robot that finds obstacles from a single camera image.</p>
+      <p>Depth Anything V2 estimates distance from the picture and A* plans the route. When a plan fails, five fallback stages try to recover. The path controller can be swapped between pure pursuit, PID, Stanley and fuzzy.</p>
+      <p class="made">ROS 2, Gazebo, extended Kalman filter. March to June 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <img loading="lazy" src="assets/indoor-navigation.webp" width="1440" height="800" alt="Gazebo simulation of a floor with several rooms, furniture and a small blue robot in the corridor.">
+        <figcaption>The multi-room test floor in Gazebo.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <h3 class="sub">Also built</h3>
+  <dl class="rows">
+    <div><dt>Voice control for a UR5e</dt><dd>Spoken commands such as "move forward 20 cm" become reusable URScript, tested in URSim and Visual Components. December 2025.</dd></div>
+    <div><dt>Voice and vision robot programming</dt><dd>An interface for programming a robot with speech and a camera, comparing interactive velocity control with a ROS 2 approach. With G. Ismael, R. Kristof, E.-C. Lovasz and V. Ciupe.</dd></div>
+    <div><dt>Toggle-lock gripper</dt><dd>A gripper for the RV-2AJ, opened and closed by the wrist joint, with grip force estimated without a force sensor. In progress.</dd></div>
+    <div><dt>RV-2FR teleoperation</dt><dd>Joint and Cartesian jogging, MoveIt planning and a live camera view for a simulated six-axis arm. <a href="https://github.com/BassemMohamed22/rv2fr-teleop-arm">RV-2FR code</a> and <a href="assets/rv2fr-teleop.mp4">screen recording</a>.</dd></div>
+    <div><dt>Line-following robot</dt><dd>I led a team of four. Infrared sensors with on-off and PID control. It became the basis of my first conference paper.</dd></div>
+    <div><dt>AgriBot</dt><dd>I led a team of four. The robot streams video from an ESP32-CAM, detects plant disease with a model designed from scratch, and sprays only where treatment is needed. 2025.</dd></div>
+  </dl>
+
+  <h3 class="sub">Stopped, with results</h3>
+  <dl class="rows">
+    <div><dt>Spiking artifact detector for EEG</dt><dd>Flags eye-movement artifacts before decoding. ROC-AUC was 0.983 against EEGNet's 0.991 on BCI Competition IV 2a, and 0.926 against 0.967 on 2b. Estimated energy was about 8 and 13 times lower.</dd></div>
+    <div><dt>Spiking navigation policy</dt><dd>A ground robot trained with PPO inside ROS 2 and Gazebo. The spiking policy's estimated energy was about 43% below the conventional one.</dd></div>
+    <div><dt>Hexapod gaits</dt><dd>Tripod, ripple and wave gaits with self-leveling and foot-contact reflexes on an 18-joint simulated hexapod, built on an <a href="https://github.com/Not-NeoN-sup/Hexapod_controller-and-simulation">open-source base</a>.</dd></div>
+  </dl>
+</section>
+
+<section id="papers" class="wrap" aria-labelledby="h-papers">
+  <h2 id="h-papers">Papers</h2>
+  <div class="papers">
+    <h3>Presented</h3>
+    <ul>
+      <li><cite>Comparative Analysis of Classical, Fuzzy-Hybrid, and Deep Reinforcement Learning Controllers for Autonomous Line-Following Robots</cite>
+      <p>B. A. E. Mohamed, M. A. A. M. Elbahiy, G. Ismael, C. E. Moldovan. MTM &amp; Robotics 2026, Timișoara, October 2026. To be published.</p></li>
     </ul>
+    <h3>Under review</h3>
+    <ul>
+      <li><cite>PhysioDA-Net Lite: A 6.7K-Parameter Cross-Subject Motor Imagery Decoder</cite>
+      <p>A 6,709-parameter EEG decoder that uses Euclidean alignment and CORAL to work on people it was not trained on.</p></li>
+    </ul>
+    <h3>In preparation</h3>
+    <ul>
+      <li><cite>Reliability Before Relevance: Covariance-Shift Descriptors for Cross-Session Motor Imagery Decoding</cite>
+      <p>Whether measures of session-to-session EEG drift are reliable, and whether they predict decoding.</p></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="sidebar-bottom">
-      <a href="mailto:bassemezzat165@gmail.com" class="sidebar-link">
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="12" height="8" rx="1"/><path d="M1 4l6 4 6-4"/></svg>
-        bassemezzat165@gmail.com
-      </a>
-      <a href="https://linkedin.com/in/bassem-mohamed165" target="_blank" rel="noopener" class="sidebar-link">
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="12" height="12" rx="2"/><path d="M4.5 6.5v4M4.5 4.5v.5"/><path d="M7 6.5v4m0-3.5c0-1 .5-1.5 1.5-1.5s1.5.5 1.5 1.5v3.5"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/BassemMohamed22" target="_blank" rel="noopener" class="sidebar-link">
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1a6 6 0 0 0-1.9 11.7c.3.05.4-.13.4-.3v-1.05c-1.67.36-2.02-.8-2.02-.8-.27-.7-.67-.88-.67-.88-.55-.37.04-.36.04-.36.6.04.92.62.92.62.54.92 1.41.65 1.76.5.05-.39.21-.65.38-.8-1.34-.15-2.74-.67-2.74-2.97 0-.66.24-1.2.62-1.62-.06-.15-.27-.77.06-1.6 0 0 .5-.16 1.65.62A5.74 5.74 0 0 1 7 5.2c.51 0 1.02.07 1.5.2 1.14-.78 1.64-.62 1.64-.62.33.83.12 1.45.06 1.6.39.42.62.96.62 1.62 0 2.31-1.41 2.82-2.75 2.97.22.19.41.55.41 1.11v1.65c0 .17.1.36.41.3A6 6 0 0 0 7 1z"/></svg>
-        GitHub
-      </a>
-      <a href="assets/Bassem_Mohamed_CV.pdf" class="cv-btn">
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 1h6l2 2v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/><path d="M7 6v4m0 0-2-2m2 2 2-2"/></svg>
-        Download CV
-      </a>
-    </div>
-  </nav>
+<section id="background" class="wrap" aria-labelledby="h-back">
+  <h2 id="h-back">Background</h2>
+  <dl class="rows">
+    <div><dt>Erciyes University</dt><dd>BSc in Mechatronics Engineering, Kayseri. September 2023 to June 2028 (expected). Funded by a Türkiye Bursları scholarship.</dd></div>
+    <div><dt>Everest Çelik Kapı</dt><dd>R&amp;D engineering intern at a steel door manufacturer in Kayseri, July to August 2026. Worked with fiber laser, press brake and NC punch machines, traced faults in an EtherCAT laser cabinet and prepared electrical documentation.</dd></div>
+    <div><dt>Politehnica University of Timișoara</dt><dd>Erasmus+ exchange in Romania, September 2025 to February 2026. GPA 3.87 out of 4.</dd></div>
+  </dl>
+  <h3 class="sub">What I work with</h3>
+  <dl class="rows">
+    <div><dt>Robotics</dt><dd>ROS 2 Jazzy, Gazebo, MoveIt 2, PX4, URScript, OpenCV, MediaPipe, PyQt5, ESP32</dd></div>
+    <div><dt>Hardware</dt><dd>UR5e, UR10e, MELFA RV-2AJ, Pixhawk, OAK-D camera, Bitbrain EEG</dd></div>
+    <div><dt>Machine learning</dt><dd>Python, C++, PyTorch, snnTorch, scikit-learn, MNE, MOABB, braindecode</dd></div>
+    <div><dt>Industrial and design</dt><dd>EtherCAT, servo drives, Sinumerik CNC, CypCut, CypNest, SolidWorks, AutoCAD, Altium</dd></div>
+    <div><dt>Languages</dt><dd>Arabic (native), English and Turkish (fluent)</dd></div>
+  </dl>
+</section>
+</main>
 
-  <!-- ── Main ── -->
-  <div class="content">
-
-    <header class="hero" id="top">
-      <p class="hero-location">Kayseri, Türkiye · open to research collaborations</p>
-
-      <h1 class="hero-name">Bassem Ashraf<br><span class="hero-name-underline">Ezzat Mohamed</span></h1>
-
-      <p class="hero-tagline">Mechatronics engineering student working at the intersection of spiking neural networks, EEG/BCI systems, and physical robot platforms.</p>
-
-      <ul class="contact-row">
-        <li><a href="mailto:bassemezzat165@gmail.com">bassemezzat165@gmail.com</a></li>
-        <li><a href="https://linkedin.com/in/bassem-mohamed165" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/BassemMohamed22" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="assets/Bassem_Mohamed_CV.pdf">CV (PDF)</a></li>
-      </ul>
-
-      <!-- The one memorable visual element -->
-      <div class="stat-card">
-        <div class="stat-num-block">
-          <p class="stat-num">
-            <span class="before">58°</span>
-            <span class="arrow">→</span>
-            <span class="after">3°</span>
-          </p>
-        </div>
-        <div class="stat-label-block">
-          <p class="stat-label">Mean heading error in AirTrace's pose pipeline, before and after diagnosing a planar-marker ambiguity via temporal continuity disambiguation.</p>
-        </div>
-      </div>
-    </header>
-
-    <main>
-
-      <!-- ── Work ── -->
-      <section id="work" aria-labelledby="work-heading">
-        <div class="section-hd">
-          
-
-          <p class="section-kicker">Selected projects</p>
-          <h2 class="section-title" id="work-heading">Work</h2>
-          <p class="section-note">Most recent first.</p>
-        </div>
-
-        <ol class="log">
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.09</time>
-              <span class="chip chip-ongoing">Ongoing</span>
-            </div>
-            <div class="entry-right">
-              <h3>AirTrace: Gesture-Based Path Specification for Ground Robot Navigation</h3>
-              <p>A user draws a path in mid-air with a pinch gesture, and a wheeled robot follows it live. A handheld phone camera localizes both hand and robot via ArUco-marker 3D pose estimation (OpenCV solvePnP) and a pure pursuit controller. Custom ESP32 firmware and a PyQt5 control app with real-time MediaPipe gesture recognition.</p>
-              <p class="entry-highlight"><strong>58° → 3°</strong> mean heading error, resolved by diagnosing a planar-marker pose ambiguity via temporal continuity disambiguation.</p>
-              <ul class="tags">
-                <li>ArUco / solvePnP</li><li>Pure pursuit</li><li>ESP32</li><li>PyQt5</li><li>MediaPipe</li>
-              </ul>
-              <figure class="entry-figure">
-                <img src="assets/Airtrace.gif" alt="AirTrace demo: hand gesture draws a path in mid-air, the wheeled robot follows it live via ArUco pose tracking.">
-                <figcaption>Live demo — gesture input, pose pipeline, and pure pursuit tracking in one take.</figcaption>
-              </figure>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.08</time>
-              <span class="chip chip-ongoing">Ongoing</span>
-            </div>
-            <div class="entry-right">
-              <h3>Hexapod Locomotion: Multi-Objective Gait Optimization and Terrain-Adaptive Switching</h3>
-              <p>An 18-DOF hexapod platform (ROS 2 Jazzy, Gazebo Harmonic) extended with a non-blocking gait controller (tripod, ripple, and wave gaits), IMU self-leveling, and a foot-contact reflex. Built on top of it: a paper combining NSGA-II multi-objective gait parameter optimization with terrain-adaptive gait switching driven by IMU and foot-contact data.</p>
-              <ul class="tags">
-                <li>ROS 2</li><li>Gazebo</li><li>NSGA-II</li><li>Gait control</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.08</time>
-              <span class="chip chip-ongoing">Ongoing</span>
-            </div>
-            <div class="entry-right">
-              <h3>SNN-PPO for UGV Navigation</h3>
-              <p>A spiking-network PPO policy trained end-to-end in ROS 2 / Gazebo for waypoint navigation with static obstacle avoidance, on a custom differential-drive UGV. Prior spiking PPO work has only been validated in MuJoCo, Isaac Gym, or AirSim; this trains and evaluates directly inside a ROS 2/Gazebo pipeline. Targeting IEEE RA-L.</p>
-              <p class="entry-highlight"><strong>~43% lower</strong> estimated inference energy than the ANN-actor baseline, with the spiking actor still clearing the accuracy floor.</p>
-              <ul class="tags">
-                <li>Spiking neural networks</li><li>PPO</li><li>ROS 2 / Gazebo</li><li>snnTorch</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.07</time>
-              <span class="chip chip-prep">In prep</span>
-            </div>
-            <div class="entry-right">
-              <h3>SNNGate: A Spiking EEG Artifact-Detection Gate</h3>
-              <p>A binary gate for ocular-artifact contamination, meant to sit upstream of a BCI decoder. Benchmarked against EEGNet and a logistic-regression baseline on BCI Competition IV 2a and 2b, subject-disjoint splits, 3 random seeds.</p>
-              <p class="entry-highlight"><strong>0.983 ROC-AUC</strong> on 2a (EEGNet: 0.991) at roughly <strong>8× lower</strong> compute energy. Manuscript drafted and reviewed, target venue not yet finalized.</p>
-              <ul class="tags">
-                <li>Spiking neural networks</li><li>EEG</li><li>BCI Competition IV</li><li>MOABB</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.07</time>
-              <span class="chip chip-ongoing">Ongoing</span>
-            </div>
-            <div class="entry-right">
-              <h3>CPEE: Cross-Physiology Event Encoder</h3>
-              <p>A spiking network architecture for generalist biosignal decoding across EEG, ECG, and EMG, rather than a model specialized to one signal type. Implementation and evaluation on BCI Competition IV 2a and 2b currently underway.</p>
-              <ul class="tags">
-                <li>Spiking neural networks</li><li>EEG</li><li>ECG</li><li>EMG</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.06</time>
-              <span class="chip chip-default">In submission prep</span>
-            </div>
-            <div class="entry-right">
-              <h3>Reliability Before Relevance: Covariance-Shift Descriptors for Cross-Session Motor Imagery Decoding</h3>
-              <p>A covariance-shift descriptor study addressing cross-session drift in motor imagery decoding. Manuscript, formatting, and graphical abstract complete, targeting Medical &amp; Biological Engineering &amp; Computing (MBEC, Springer).</p>
-              <ul class="tags">
-                <li>EEG</li><li>Motor imagery</li><li>Domain shift</li>
-              </ul>
-              <figure class="entry-figure">
-                <img src="assets/Graphical_Abstract.jpeg" alt="Graphical abstract: five-stage pipeline from cross-session EEG through covariance shift characterisation, validation-first protocol, predictive test, and key finding.">
-                <figcaption>Graphical abstract — validation-first framework: from covariance shift to trustworthy cross-session insights.</figcaption>
-              </figure>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.07</time>
-              <span class="chip chip-ongoing">Ongoing</span>
-            </div>
-            <div class="entry-right">
-              <h3>Sensorless Grasp-Force Estimation for a Toggle-Locked Robotic Gripper</h3>
-              <p>Mechanical gripper for a Mitsubishi MELFA RV-4F arm (4kg payload): a toggle-lock four-bar linkage actuated directly by the wrist's J6 rotation, modeled in SolidWorks. Grasp-force estimation without a force sensor, combining a closed-form physical model with a learned residual correction.</p>
-              <p class="entry-note">Manuscript in preparation, working title "When Does Physics Beat Learning? Closed-Form Sensorless Force Estimation for a Toggle-Locked Robotic Gripper," targeting IEEE Access.</p>
-              <ul class="tags">
-                <li>SolidWorks</li><li>Mitsubishi MELFA RV-4F</li><li>Sensorless estimation</li>
-              </ul>
-              <figure class="entry-figure">
-                <img src="assets/mitsubishi_robot_control_interface.gif" alt="RV-4F teleoperation interface showing joint control, MoveIt motion planning in RViz, and a Gazebo simulation.">
-                <figcaption>RV-4F control interface: teleoperation, MoveIt planning, and Gazebo sim running in parallel.</figcaption>
-              </figure>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.03–06</time>
-            </div>
-            <div class="entry-right">
-              <h3>Reliable Indoor Robot Navigation with A* Planning, Metric Monocular Depth, and Staged Fallback Recovery</h3>
-              <p>ROS 2 / Gazebo navigation system with Depth Anything V2 monocular obstacle detection, A* planning with a 5-stage fallback architecture, EKF sensor fusion, and 4 interchangeable controllers (Pure Pursuit, PID, Stanley, Fuzzy).</p>
-              <ul class="tags">
-                <li>ROS 2</li><li>Gazebo</li><li>A* planning</li><li>EKF</li><li>Depth Anything V2</li>
-              </ul>
-              <figure class="entry-figure">
-                <img src="assets/screenshot_indoor_nav.png" alt="Gazebo Harmonic simulation of an indoor multi-room environment with the UGV navigating through it.">
-                <figcaption>Gazebo Harmonic test environment: multi-room layout with mixed obstacles, UGV mid-navigation.</figcaption>
-              </figure>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2026.01–02</time>
-            </div>
-            <div class="entry-right">
-              <h3>EEG-Based Motor Imagery BCI for UR5e Robot Control</h3>
-              <p>Real-time BCI using a Bitbrain Versatile32. A Random Forest classifier over 3 motor-imagery classes controls the UR5e across 6 movement directions via toggled-axis control.</p>
-              <ul class="tags">
-                <li>EEG</li><li>Motor imagery</li><li>Random Forest</li><li>UR5e</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2025.12</time>
-            </div>
-            <div class="entry-right">
-              <h3>Voice-Controlled System for the UR5e Robotic Arm</h3>
-              <p>Speech-based control interface supporting natural-language motion commands (e.g. "move forward 20 cm"), generating reusable URScript (movej/movel) code. Validated in URSim and Visual Components.</p>
-              <ul class="tags">
-                <li>Speech interface</li><li>URScript</li><li>URSim</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2025.10–2026.02</time>
-              <span class="chip chip-accepted">Accepted</span>
-            </div>
-            <div class="entry-right">
-              <h3>LFMR: Line-Following Mobile Robot</h3>
-              <p>Led a 4-person team building an autonomous line-following robot using IR sensors with On-Off and PID control methods. This work forms the basis of the accepted conference paper to be presented in October 2026.</p>
-              <ul class="tags">
-                <li>IR sensing</li><li>PID</li><li>Team lead</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="entry">
-            <div class="entry-left">
-              <time class="entry-date">2025.02–05</time>
-            </div>
-            <div class="entry-right">
-              <h3>AgriBot: Mobile Plant Disease Detection Robot</h3>
-              <p>Led a 4-person team building a YOLO-based disease detection robot with real-time ESP32-CAM video streaming and a targeted treatment tank/pump system to reduce pesticide use.</p>
-              <ul class="tags">
-                <li>YOLO</li><li>ESP32-CAM</li><li>Team lead</li>
-              </ul>
-            </div>
-          </li>
-
-        </ol>
-      </section>
-
-      <!-- ── Publications ── -->
-      <section id="publications" aria-labelledby="pub-heading">
-        <div class="section-hd">
-          
-
-          <p class="section-kicker">Research output</p>
-          <h2 class="section-title" id="pub-heading">Publications</h2>
-          <p class="section-note">One accepted, four under review. No DOIs yet for manuscripts still under review.</p>
-        </div>
-
-        <ol class="refs">
-          <li class="ref-item">
-            <span class="ref-num">[1]</span>
-            <div class="ref-body">
-              <p class="ref-title">Comparative Analysis of Classical, Fuzzy-Hybrid, and Deep Reinforcement Learning Controllers for Autonomous Line-Following Robots</p>
-              <p class="ref-authors">B. A. E. Mohamed, M. A. A. M. Elbahiy, G. Ismael, and C. E. Moldovan.</p>
-              <p class="ref-note">A comparative study of classical, fuzzy-hybrid, and deep reinforcement learning controllers for autonomous line-following robots.</p>
-              <span class="chip chip-accepted">Accepted · October 2026 Conference</span>
-            </div>
-          </li>
-          <li class="ref-item">
-            <span class="ref-num">[2]</span>
-            <div class="ref-body">
-              <p class="ref-title">PhysioDA-Net Lite: A 6.7K-Parameter Cross-Subject Motor Imagery Decoder</p>
-              <p class="ref-note">A 6,709-parameter domain-adversarial EEG decoder evaluated on BCI Competition IV Datasets 2a and 2b using a leave-one-subject-out (LOSO) protocol.</p>
-              <span class="chip chip-review">Under review</span>
-            </div>
-          </li>
-          <li class="ref-item">
-            <span class="ref-num">[3]</span>
-            <div class="ref-body">
-              <p class="ref-title">SpikeNetMI: A Directly-Trained Spiking Neural Network for Motor Imagery EEG Decoding</p>
-              <p class="ref-note">A 3,540-parameter spiking neural network reaching 4.4 µJ per-trial inference energy. Companion model to PhysioDA-Net Lite.</p>
-              <span class="chip chip-review">Under review</span>
-              <figure class="entry-figure" style="margin-top:14px">
-                <img src="assets/snn_drone_control.gif" alt="SNN-based closed-loop control policy running in Gazebo Sim with ArduPilot ground control station telemetry.">
-                <figcaption>SNN policy in closed-loop Gazebo simulation — same network family as SpikeNetMI, validating real-time inference viability.</figcaption>
-              </figure>
-            </div>
-          </li>
-          <li class="ref-item">
-            <span class="ref-num">[4]</span>
-            <div class="ref-body">
-              <p class="ref-title">HA-DSAD: A Hybrid Attention Dual-Stream Architecture for Brain Tumor MRI Classification</p>
-              <p class="ref-note">A dual-stream architecture with spatial transformer alignment and a supervised contrastive loss, validated with Grad-CAM interpretability analysis across 4 public MRI datasets.</p>
-              <span class="chip chip-review">Under review</span>
-            </div>
-          </li>
-          <li class="ref-item">
-            <span class="ref-num">[5]</span>
-            <div class="ref-body">
-              <p class="ref-title">Multimodal Voice-Vision Interface for Robot Programming: Comparing Interactive Velocity-Based Control and ROS2 Approaches</p>
-              <p class="ref-authors">G. Ismael, B. A. E. Mohamed, R. Kristof, E.-C. Lovasz, and V. Ciupe.</p>
-              <span class="chip chip-review">Under review</span>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ── Skills ── -->
-      <section id="skills" aria-labelledby="skills-heading">
-        <div class="section-hd">
-          
-
-          <p class="section-kicker">Technical proficiency</p>
-          <h2 class="section-title" id="skills-heading">Skills</h2>
-        </div>
-        <dl class="skills-list">
-          <div class="skill-row">
-            <dt class="skill-cat">Programming &amp; ML</dt>
-            <dd class="skill-items">
-              <span class="skill-badge">Python</span>
-              <span class="skill-badge">PyTorch</span>
-              <span class="skill-badge">TensorFlow</span>
-              <span class="skill-badge">MNE</span>
-              <span class="skill-badge">MOABB</span>
-              <span class="skill-badge">braindecode</span>
-              <span class="skill-badge">snnTorch</span>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-cat">Robotics</dt>
-            <dd class="skill-items">
-              <span class="skill-badge">ROS 2 (Jazzy)</span>
-              <span class="skill-badge">Gazebo</span>
-              <span class="skill-badge">URScript</span>
-              <span class="skill-badge">OpenCV</span>
-              <span class="skill-badge">PyQt5</span>
-              <span class="skill-badge">ESP32</span>
-              <span class="skill-badge">MediaPipe</span>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-cat">Design &amp; tools</dt>
-            <dd class="skill-items">
-              <span class="skill-badge">SolidWorks</span>
-              <span class="skill-badge">AutoCAD</span>
-              <span class="skill-badge">Altium</span>
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt class="skill-cat">Languages</dt>
-            <dd class="skill-items">
-              <span class="skill-badge">Arabic (native)</span>
-              <span class="skill-badge">English (fluent)</span>
-              <span class="skill-badge">Turkish (fluent)</span>
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <!-- ── Education ── -->
-      <section id="education" aria-labelledby="edu-heading">
-        <div class="section-hd">
-          
-
-          <p class="section-kicker">Academic background</p>
-          <h2 class="section-title" id="edu-heading">Education</h2>
-        </div>
-        <ol class="edu-list">
-          <li class="edu-entry">
-            <div class="edu-date">2023.09 –<br>Present</div>
-            <div class="edu-right">
-              <h3>BSc in Mechatronics Engineering</h3>
-              <p>Erciyes University, Faculty of Engineering — Kayseri, Türkiye. EQF Level 6.</p>
-            </div>
-          </li>
-          <li class="edu-entry">
-            <div class="edu-date">2025.09 –<br>2026.02</div>
-            <div class="edu-right">
-              <h3>Erasmus+ Exchange Programme</h3>
-              <p>Politehnica University of Timișoara (UPT) — Timișoara, Romania.<br>Mechatronics and Robotics Engineering.</p>
-              <span class="edu-badge">GPA 3.87 / 4.0</span>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-    </main>
-
-    <footer class="site-footer">
-      <p class="footer-name">Bassem Ashraf Ezzat Mohamed</p>
-      <div class="footer-links">
-        <a href="mailto:bassemezzat165@gmail.com">bassemezzat165@gmail.com</a>
-        <a href="https://linkedin.com/in/bassem-mohamed165" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/BassemMohamed22" target="_blank" rel="noopener">GitHub</a>
-        <a href="assets/Bassem_Mohamed_CV.pdf">CV (PDF)</a>
-      </div>
-      <p class="footer-copy">Bassem Mohamed · Mechatronics Engineering · Erciyes University</p>
-    </footer>
-
-  </div><!-- /content -->
-</div><!-- /shell -->
-
-<script>
-/* Active nav link on scroll */
-(function () {
-  const links = Array.from(document.querySelectorAll('.nav-list a'));
-  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
-
-  function update() {
-    let active = 0;
-    sections.forEach((s, i) => {
-      if (s && s.getBoundingClientRect().top <= 100) active = i;
-    });
-    links.forEach((a, i) => a.classList.toggle('active', i === active));
-  }
-
-  window.addEventListener('scroll', update, { passive: true });
-  update();
-})();
-</script>
-
+<footer id="contact" class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <p class="mail"><a href="mailto:bassemezzat165@gmail.com">bassemezzat165@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/bassem-mohamed165">LinkedIn</a><a href="https://github.com/BassemMohamed22">GitHub</a><a href="assets/Bassem_Mohamed_CV.pdf">CV (PDF)</a></p>
+  </div>
+  <figure>
+    <img loading="lazy" src="assets/bassem-mohamed.jpg" width="1000" height="741" alt="Bassem Mohamed next to a white humanoid robot with a glowing blue face ring.">
+    <figcaption>Me with MEGA, a humanoid robot I met at an event.</figcaption>
+  </figure>
+</footer>
+<script src="robot.js"></script>
 </body>
 </html>
