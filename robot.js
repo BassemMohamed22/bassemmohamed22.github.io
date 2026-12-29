@@ -4,6 +4,7 @@
   var cv = document.getElementById("canvas"), ctx = cv.getContext("2d");
   var errEl = document.getElementById("err"), leftEl = document.getElementById("left");
   var driveBtn = document.getElementById("drive"), resetBtn = document.getElementById("reset");
+  var GO = driveBtn.textContent, STOP = driveBtn.dataset.stop, TR = document.documentElement.lang === "tr";
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var SPEED = 120, LOOK = 30, TURN = 4.2, STEP = 4;   // px/s, px, rad/s, px
@@ -78,7 +79,8 @@
     if (!now && t - shown < 120) return;
     shown = t;
     errEl.textContent = Math.round(Math.abs(alpha) * 180 / Math.PI) + "°";
-    leftEl.textContent = Math.round(100 * (1 - at / Math.max(1, path.length - 1))) + "%";
+    var left = Math.round(100 * (1 - at / Math.max(1, path.length - 1)));
+    leftEl.textContent = TR ? "%" + left : left + "%";
   }
 
   function tape(p) {
@@ -115,9 +117,9 @@
   function go() {
     if (running || path.length < 2) return;
     if (at >= path.length - 1) place();
-    running = true; driveBtn.textContent = "Stop"; last = performance.now(); requestAnimationFrame(frame);
+    running = true; driveBtn.textContent = STOP; last = performance.now(); requestAnimationFrame(frame);
   }
-  function stop() { running = false; driveBtn.textContent = "Drive"; }
+  function stop() { running = false; driveBtn.textContent = GO; }
 
   function pos(e) {
     var r = cv.getBoundingClientRect();
@@ -145,6 +147,10 @@
   cv.addEventListener("pointercancel", done);
   driveBtn.addEventListener("click", function () { if (running) stop(); else go(); });
   resetBtn.addEventListener("click", function () { stop(); own = false; path = resample(startLine()); place(); readout(0, true); paint(); });
+
+  document.querySelectorAll(".lang a").forEach(function (a) {   // keep the section when switching language
+    a.addEventListener("click", function () { a.hash = location.hash; });
+  });
 
   size();
   window.addEventListener("resize", size);

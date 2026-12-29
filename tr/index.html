@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bassem A. E. Mohamed, robotik ve beyin-bilgisayar arayüzleri</title>
+<meta name="description" content="Bassem A. E. Mohamed, Erciyes Üniversitesinde mekatronik mühendisliği öğrencisi. El hareketleri, konuşma ve EEG ile yönetilen robotlar yapıyor.">
+<link rel="canonical" href="https://bassemmohamed22.github.io/tr/">
+<link rel="alternate" hreflang="en" href="https://bassemmohamed22.github.io/">
+<link rel="alternate" hreflang="tr" href="https://bassemmohamed22.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://bassemmohamed22.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bassemmohamed22.github.io/tr/">
+<meta property="og:title" content="Bassem A. E. Mohamed, robotik ve beyin-bilgisayar arayüzleri">
+<meta property="og:description" content="Elleri, sesleri ve beyin sinyallerini takip eden robotlar. Projeler, yayınlar ve CV.">
+<meta property="og:image" content="https://bassemmohamed22.github.io/assets/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffcb05">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css?v=5">
+</head>
+<body>
+<a class="skip" href="#work">Projelere geç</a>
+
+<div class="floor" id="top">
+  <header class="top wrap">
+    <a class="name" href="#top">Bassem A. E. Mohamed</a>
+    <nav aria-label="Ana menü">
+      <a href="#work">Projeler</a>
+      <a href="#papers">Yayınlar</a>
+      <a href="#background">Deneyim</a>
+      <a href="#contact">İletişim</a>
+      <a href="../assets/Bassem_Mohamed_CV.pdf?v=4">CV</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Dil"><a href="../" lang="en" hreflang="en" aria-label="English">EN</a><a href="./" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current="true">TR</a></div>
+  </header>
+
+  <div class="intro wrap">
+    <h1>Elleri, sesleri ve beyin sinyallerini takip eden robotlar yapıyorum.</h1>
+    <p>Kayseri'de, Erciyes Üniversitesinde mekatronik mühendisliği okuyorum. Kan damarlarındaki manyetik mikrorobotlar için bir simülatör geliştiriyor, olay kameraları, açıklanabilir yapay zekâ ve belirsizlik üzerine çalışıyorum. Araştırma iş birliklerine açığım.</p>
+  </div>
+
+  <div class="track">
+    <canvas id="canvas" role="img" aria-label="Üstten görünen iki tekerlekli küçük bir robot, sarı zemindeki siyah çizgiyi takip ediyor."></canvas>
+    <div class="wrap controls">
+      <p class="hint"><strong>Zemine bir çizgi çizin.</strong> Robot, AirTrace'te de kullandığım pure pursuit denetleyicisiyle çizgiyi takip eder.</p>
+      <p class="readout"><span>Yön hatası <b id="err">0°</b></span><span>Kalan çizgi <b id="left">%100</b></span></p>
+      <p class="buttons"><button type="button" id="drive" data-stop="Durdur">Başlat</button><button type="button" id="reset">Çizgiyi sıfırla</button></p>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="work" class="wrap" aria-labelledby="h-work">
+  <h2 id="h-work">Projeler</h2>
+
+  <article class="job">
+    <div class="say">
+      <h3>AirTrace</h3>
+      <p class="lead">Havada bir yol çizin, robot o yolu izlesin.</p>
+      <p>Başparmağınızla parmağınızı birleştirin, bir rota çizin ve bırakın. Elde tutulan bir telefonun kamerası hem elinizi hem robotu izler, robot da çizdiğiniz yolu takip eder. Başlık (headset) gerekmez, robotta tekerlek enkoderi de yoktur.</p>
+      <p>Başlangıçta robotun yönü ortalama 58° hatalı hesaplanıyordu. Açılı görünen düz bir işaretçinin iki olası pozu vardır ve çözücü yanlış olanı seçebiliyordu. Her kareyi bir öncekiyle karşılaştırmak hatayı 3°'ye düşürdü.</p>
+      <p class="made">C++ ile ESP32 yazılımı, OpenCV, ArUco işaretçileri, MediaPipe, PyQt5. 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <img src="../assets/airtrace-app.webp" width="894" height="553" alt="AirTrace uygulaması. Zeminin kamera görüntüsü üzerinde yeşil bir yol çizili, robot yolun başında. Yan panelde kalan mesafe 68 cm, yön hatası artı 3 derece görünüyor.">
+        <figcaption>Robot yedi noktalı bir yolu izlerken kontrol uygulaması.</figcaption>
+      </figure>
+      <figure class="mid">
+        <video controls muted loop playsinline preload="none" width="400" height="224" poster="../assets/airtrace-outdoors.jpg" aria-label="AirTrace açık hava testi, sessiz"><source src="../assets/airtrace-outdoors.mp4" type="video/mp4"></video>
+        <figcaption>Açık hava testi. Solda uygulama, sağda robot ve ben.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>MicroSim</h3>
+      <p class="lead">Manyetik mikrorobotları kan damarlarında yönlendirmek için bir simülatör.</p>
+      <p>Gerçek bir atardamara gerçek bir mikrorobot yerleştiremem, bu yüzden işin fiziğini kuruyorum: manyetik alanlar, yavaş viskoz akış, damar duvarıyla temas ve kusurlu görüntüleme. Damarda bir hedef seçersiniz, MicroSim rotayı planlar, denetleyici de robotu yalnızca tahmini konumunu kullanarak hedefe götürür.</p>
+      <p>Bu, planladığım lisans tezim. Simülatör hâlâ geliştiriliyor ve herhangi bir donanım olmadan çalışıyor.</p>
+      <p class="made">Kendi fizik motorum, ROS 2, RViz, A* planlama, parçacık filtresi. 2026, devam ediyor.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="960" height="540" poster="../assets/microsim-route.jpg" aria-label="MicroSim: bir mikrorobot planlanan rotayla damarın üst dalına giriyor, sessiz"><source src="../assets/microsim-route.mp4" type="video/mp4"></video>
+        <figcaption>Robot, planlanan rotayla üst dala giriyor. Dizüstü bilgisayarımın ekranından çekildi, parlama azaltıldı.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>Robotic Grasping and Manipulation Competition</h3>
+      <p class="lead">Bir robot kola insanın elinden nesne almayı öğretmek.</p>
+      <p>Ekibim, ICRA 2027'deki RGMC yarışmasının insandan robota nesne teslimi kategorisine hazırlanıyor. Ana algoritma geliştiricisi benim.</p>
+      <p>Bir kolun kameranın gördüğü nesneye uzanabilmesi için önce kameranın tam yerini bilmesi gerekir. Bu videoda bir Universal Robots kolu, basılı bir kalibrasyon panosunu farklı pozlara taşıyor.</p>
+      <p class="made">ICRA 2027 için hazırlık aşamasında.</p>
+    </div>
+    <div class="see">
+      <figure class="tall">
+        <video controls muted loop playsinline preload="none" width="474" height="632" poster="../assets/rgmc-calibration.jpg" aria-label="Kalibrasyon panosunu hareket ettiren robot kol, sessiz"><source src="../assets/rgmc-calibration.mp4" type="video/mp4"></video>
+        <figcaption>Laboratuvardaki kalibrasyon çalışması.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>RV-2AJ robot hücresi</h3>
+      <p class="lead">Laboratuvardaki Mitsubishi robot kol için yeni kontrol yazılımı.</p>
+      <p>Kol, bir Festo eğitim hattının istasyonlarından birinde çalışıyor. Operatör paneli, el kumandasına (teach pendant) gerek kalmadan kolu hareket ettiriyor, nokta öğretiyor ve dizileri çalıştırıyor. Kol harekete geçmeden önce MoveIt her hareketi çarpışma ve eklem sınırları açısından denetliyor.</p>
+      <p>Siemens S7-1200 PLC hücreyi konveyöre bağlıyor ve gelen her araba bir montaj turunu başlatıyor. Operatörler sistemle konuşabiliyor da. Türkçe konuşan asistan çevrimdışı çalışıyor ve servoları hiçbir zaman kendi başına açamıyor.</p>
+      <p>59 sayfalık operatör ve teknik kılavuzunu Mohamed Osama Eliwa ile birlikte yazdık.</p>
+      <p class="made">ROS 2, MoveIt 2, PyQt, RS-232, SCL, Ollama. 2026.</p>
+      <p><a href="https://github.com/BassemMohamed22/RV-2AJ">RV-2AJ kodu ve belgeleri</a></p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="520" height="292" poster="../assets/rv2aj-assembly.jpg" aria-label="Montaj dizisini çalıştıran RV-2AJ robotu, sessiz"><source src="../assets/rv2aj-assembly.mp4" type="video/mp4"></video>
+        <figcaption>Gerçek robot 44 noktalı montajını yaparken, yaklaşık 19 kat hızlandırılmış.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>EEG ile drone kontrolü</h3>
+      <p class="lead">3.540 parametreli bir spiking sinir ağı, hayal edilen hareketi uçuş komutlarına dönüştürüyor.</p>
+      <p>SpikeNetMI, EEG'den motor imgelemeyi çözümlüyor. Deneme başına tahmini 4,4 µJ harcıyor. Bu, eşdeğer bir geleneksel ağdan yaklaşık 22 kat daha az. Onu gerçek zamanlı çözücü olarak PX4'e bağladım: önce Gazebo'da, sonra F450 gövde ve Pixhawk 2.4.8 ile yaptığım quadcopterde.</p>
+      <p class="made">snnTorch, PyTorch, MOABB, PX4, ROS 2, Gazebo. 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="400" height="224" poster="../assets/eeg-drone-simulation.jpg" aria-label="Gazebo'da drone simülasyonu, çözücü çıktısı ve QGroundControl, sessiz"><source src="../assets/eeg-drone-simulation.mp4" type="video/mp4"></video>
+        <figcaption>Simülasyon: solda Gazebo, sağda çözücü çıktısı ve QGroundControl.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>EEG ile UR5e kol kontrolü</h3>
+      <p class="lead">Elinizi oynattığınızı hayal edin, robot kol hareket etsin.</p>
+      <p>Bir rastgele orman modeli EEG'yi gerçek zamanlı okuyor ve üç durumu ayırıyor: sol eli hayal etme, sağ eli hayal etme ve dinlenme. Bu yalnızca tek bir ekseni sürmeye yetiyor, bu yüzden yukarı-aşağı, sol-sağ ve ileri-geri eksenleri arasında klavyeyle geçiş yapılıyor. Her komut kolu 5 cm hareket ettiriyor.</p>
+      <p>Kendi verilerimizi kaydettik ve düşük kaliteli oturumları eğitimden önce eleyen bir denetim geliştirdik. Basit hareketler, kontrol sisteminin ilk testiydi. Hedef, endüstriyel kullanım.</p>
+      <p class="made">Bitbrain Versatile32, Python, rastgele orman, UR5e. Timișoara Politehnica Üniversitesi, Ocak-Şubat 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <video controls muted loop playsinline preload="none" width="960" height="540" poster="../assets/eeg-arm.jpg" aria-label="EEG başlığı takan Bassem A. E. Mohamed bir UR5e robot kolu kontrol ediyor, sessiz"><source src="../assets/eeg-arm.mp4" type="video/mp4"></video>
+        <figcaption>EEG başlığıyla ben, canlı bir laboratuvar oturumunda kolu kontrol ederken.</figcaption>
+      </figure>
+      <figure class="mid">
+        <svg viewBox="0 0 720 400" role="img" aria-label="Kontrol şeması. Sol eli hayal etmek kolu bir yöne, sağ eli hayal etmek diğer yöne hareket ettirir, dinlenme ise sabit tutar. Klavye üç eksenden birini seçer: yukarı-aşağı, sol-sağ veya ileri-geri." style="display:block;width:100%;height:auto;background:#ffcb05" font-size="25" fill="#000">
+<g font-weight="650"><text x="32" y="96">Sol el</text><text x="32" y="209">Dinlenme</text><text x="32" y="322">Sağ el</text></g>
+<g fill="none" stroke="#000" stroke-width="9"><path d="M120 88C215 88 230 78 300 78"/><path d="M166 201H288"/><path d="M124 314C220 314 235 324 300 324"/><path d="M330 100V302" stroke-width="13"/></g>
+<path d="M330 50l28 56h-56zM330 352l28-56h-56z"/><circle cx="330" cy="201" r="19" fill="#fff" stroke="#000" stroke-width="7"/>
+<g font-size="21"><text x="376" y="85">bir yön</text><text x="376" y="208">sabit</text><text x="376" y="331">diğer yön</text></g>
+<g font-size="21"><text x="530" y="96" font-weight="650">Klavye</text><text x="530" y="122">ekseni seçer</text></g>
+<g font-size="20"><path d="M530 144h166v38H530z"/><text x="542" y="170" fill="#ffcb05" font-weight="650">Yukarı, aşağı</text><path d="M531.500 192.500h163v35h-163zM531.500 238.500h163v35h-163z" fill="none" stroke="#000" stroke-width="3"/><text x="542" y="217">Sol, sağ</text><text x="542" y="263">İleri, geri</text></g></svg>
+        <figcaption>Üç beyin durumu altı yönü nasıl kapsıyor.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="say">
+      <h3>Tek kamerayla iç mekân navigasyonu</h3>
+      <p class="lead">Engelleri tek bir kamera görüntüsünden bulan mobil robot.</p>
+      <p>Depth Anything V2 mesafeyi görüntüden tahmin ediyor, A* rotayı planlıyor. Plan başarısız olursa beş yedek aşama durumu kurtarmaya çalışıyor. Yol denetleyicisi pure pursuit, PID, Stanley ve bulanık mantık arasında değiştirilebiliyor.</p>
+      <p class="made">ROS 2, Gazebo, genişletilmiş Kalman filtresi. Mart-Haziran 2026.</p>
+    </div>
+    <div class="see">
+      <figure>
+        <img loading="lazy" src="../assets/indoor-navigation.webp" width="1440" height="800" alt="Birkaç odalı, mobilyalı bir katın Gazebo simülasyonu, koridorda küçük mavi bir robot.">
+        <figcaption>Gazebo'daki çok odalı test katı.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <h3 class="sub">Güncel araştırma</h3>
+  <dl class="rows">
+    <div><dt>Olay kameraları, açıklanabilir yapay zekâ ve belirsizlik</dt><dd>Olay tabanlı görme ile kararlarını açıklayabilen ve ne kadar emin olduklarını gösterebilen modeller üzerine, ekip olarak yürüttüğümüz güncel araştırma.</dd></div>
+  </dl>
+
+  <h3 class="sub">Diğer projeler</h3>
+  <dl class="rows">
+    <div><dt>UR5e için sesli kontrol</dt><dd>"20 cm ileri git" gibi sözlü komutlar yeniden kullanılabilir URScript koduna dönüşüyor. URSim ve Visual Components ile test edildi. Aralık 2025.</dd></div>
+    <div><dt>Ses ve görüntüyle robot programlama</dt><dd>Bir robotu konuşma ve kamerayla programlamak için arayüz. Etkileşimli hız kontrolünü bir ROS 2 yaklaşımıyla karşılaştırıyor. G. Ismael, R. Kristof, E.-C. Lovasz ve V. Ciupe ile birlikte.</dd></div>
+    <div><dt>Mafsal kilitli tutucu</dt><dd>RV-2AJ için, bilek ekleminin açıp kapattığı bir tutucu. Kavrama kuvveti, kuvvet sensörü olmadan tahmin ediliyor. Devam ediyor.</dd></div>
+    <div><dt>RV-2FR teleoperasyonu</dt><dd>Simüle edilmiş altı eksenli bir kol için eklem ve Kartezyen hareket, MoveIt planlama ve canlı kamera görüntüsü. <a href="https://github.com/BassemMohamed22/rv2fr-teleop-arm">RV-2FR kodu</a> ve <a href="../assets/rv2fr-teleop.mp4">ekran kaydı</a>.</dd></div>
+    <div><dt>Çizgi izleyen robot</dt><dd>Dört kişilik ekibe liderlik ettim. Kızılötesi sensörler, aç-kapa ve PID kontrol. İlk konferans bildirimin temeli oldu.</dd></div>
+    <div><dt>AgriBot</dt><dd>Dört kişilik ekibe liderlik ettim. Robot, ESP32-CAM ile görüntü aktarıyor, bitki hastalığını sıfırdan tasarlanmış bir modelle tespit ediyor ve yalnızca gereken yere ilaç püskürtüyor. 2025.</dd></div>
+  </dl>
+
+  <h3 class="sub">Durdurulan, sonuç alınmış çalışmalar</h3>
+  <dl class="rows">
+    <div><dt>EEG için spiking artefakt dedektörü</dt><dd>Göz hareketi artefaktlarını çözümlemeden önce işaretliyor. BCI Competition IV 2a'da ROC-AUC 0,983 (EEGNet 0,991), 2b'de 0,926 (EEGNet 0,967). Tahmini enerji sırasıyla yaklaşık 8 ve 13 kat daha düşük.</dd></div>
+    <div><dt>Spiking navigasyon politikası</dt><dd>ROS 2 ve Gazebo içinde PPO ile eğitilen bir kara robotu. Spiking politikanın tahmini enerjisi, geleneksel olandan yaklaşık %43 daha düşük.</dd></div>
+    <div><dt>Hexapod yürüyüşleri</dt><dd>18 eklemli simüle bir hexapodda tripod, ripple ve wave yürüyüşleri, kendi kendini dengeleme ve ayak teması refleksleri. <a href="https://github.com/Not-NeoN-sup/Hexapod_controller-and-simulation">Açık kaynaklı bir temel</a> üzerine kuruldu.</dd></div>
+  </dl>
+</section>
+
+<section id="papers" class="wrap" aria-labelledby="h-papers">
+  <h2 id="h-papers">Yayınlar</h2>
+  <div class="papers">
+    <h3>Baskıda</h3>
+    <ul>
+      <li><cite lang="en">Comparative Analysis of Classical, Fuzzy-Hybrid, and Deep Reinforcement Learning Controllers for Autonomous Line-Following Robots</cite>
+      <p>B. A. E. Mohamed, M. A. A. M. Elbahiy, G. Ismael, C. E. Moldovan. Kitap: New Advances in Mechanisms, Mechanical Transmissions and Robotics (MTM &amp; Robotics 2026), Springer, bölüm 25, baskıda. DOI: 10.1007/978-3-032-47653-1_25.</p></li>
+    </ul>
+    <h3>Hakem değerlendirmesinde</h3>
+    <ul>
+      <li><cite lang="en">PhysioDA-Net Lite: A 6.7K-Parameter Cross-Subject Motor Imagery Decoder</cite>
+      <p>Öklid hizalama ve CORAL kullanarak, eğitimde hiç görmediği kişilerde çalışmayı hedefleyen 6.709 parametreli EEG çözücü.</p></li>
+    </ul>
+    <h3>Hazırlanıyor</h3>
+    <ul>
+      <li><cite lang="en">Reliability Before Relevance: Covariance-Shift Descriptors for Cross-Session Motor Imagery Decoding</cite>
+      <p>Oturumlar arası EEG kaymasını ölçen göstergeler güvenilir mi ve çözümleme başarısını öngörebiliyor mu?</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="background" class="wrap" aria-labelledby="h-back">
+  <h2 id="h-back">Eğitim ve deneyim</h2>
+  <dl class="rows">
+    <div><dt>Erciyes Üniversitesi</dt><dd>Mekatronik Mühendisliği lisans, Kayseri. Eylül 2023 - Haziran 2028 (beklenen). Türkiye Bursları bursiyeri.</dd></div>
+    <div><dt>Everest Çelik Kapı</dt><dd>Kayseri'de bir çelik kapı üreticisinde Ar-Ge mühendisliği stajyeri, Temmuz-Ağustos 2026. Fiber lazer, abkant pres ve NC punch makineleriyle çalıştım, bir EtherCAT lazer panosunda arıza tespiti yaptım ve elektrik dokümantasyonu hazırladım.</dd></div>
+    <div><dt>Timișoara Politehnica Üniversitesi</dt><dd>Romanya'da Erasmus+ değişimi, Eylül 2025 - Şubat 2026. Not ortalaması 4 üzerinden 3,87.</dd></div>
+  </dl>
+  <h3 class="sub">Kullandığım araçlar</h3>
+  <dl class="rows">
+    <div><dt>Robotik</dt><dd>ROS 2 Jazzy, Gazebo, MoveIt 2, PX4, URScript, OpenCV, MediaPipe, PyQt5, ESP32</dd></div>
+    <div><dt>Donanım</dt><dd>UR5e, UR10e, MELFA RV-2AJ, Pixhawk, OAK-D kamera, Bitbrain EEG</dd></div>
+    <div><dt>Makine öğrenmesi</dt><dd>Python, C++, PyTorch, snnTorch, scikit-learn, MNE, MOABB, braindecode</dd></div>
+    <div><dt>Endüstri ve tasarım</dt><dd>EtherCAT, servo sürücüler, Sinumerik CNC, CypCut, CypNest, SolidWorks, AutoCAD, Altium</dd></div>
+    <div><dt>Diller</dt><dd>Arapça (ana dil), İngilizce ve Türkçe (akıcı)</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer id="contact" class="wrap">
+  <div>
+    <h2>İletişim</h2>
+    <p class="mail"><a href="mailto:bassemezzat165@gmail.com">bassemezzat165@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/bassem-mohamed165">LinkedIn</a><a href="https://github.com/BassemMohamed22">GitHub</a><a href="../assets/Bassem_Mohamed_CV.pdf?v=4">CV (PDF, İngilizce)</a></p>
+  </div>
+  <figure>
+    <img loading="lazy" src="../assets/bassem-mohamed.jpg" width="1000" height="741" alt="Bassem A. E. Mohamed, yüzünde mavi ışıklı halka olan beyaz bir insansı robotun yanında.">
+    <figcaption>Bir etkinlikte tanıştığım insansı robot MEGA ile ben.</figcaption>
+  </figure>
+</footer>
+<script src="../robot.js?v=3"></script>
+</body>
+</html>

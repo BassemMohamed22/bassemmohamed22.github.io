@@ -6,6 +6,9 @@
 <title>Bassem A. E. Mohamed, robotics and brain-computer interfaces</title>
 <meta name="description" content="Bassem A. E. Mohamed is a mechatronics engineering student at Erciyes University who builds robots that follow hand gestures, speech and EEG.">
 <link rel="canonical" href="https://bassemmohamed22.github.io/">
+<link rel="alternate" hreflang="en" href="https://bassemmohamed22.github.io/">
+<link rel="alternate" hreflang="tr" href="https://bassemmohamed22.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://bassemmohamed22.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bassemmohamed22.github.io/">
 <meta property="og:title" content="Bassem A. E. Mohamed, robotics and brain-computer interfaces">
@@ -17,7 +20,7 @@
 <meta name="theme-color" content="#ffcb05">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
@@ -32,6 +35,7 @@
       <a href="#contact">Contact</a>
       <a href="assets/Bassem_Mohamed_CV.pdf?v=4">CV</a>
     </nav>
+    <div class="lang" role="group" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><a href="tr/" lang="tr" hreflang="tr" aria-label="Türkçe">TR</a></div>
   </header>
 
   <div class="intro wrap">
@@ -44,7 +48,7 @@
     <div class="wrap controls">
       <p class="hint"><strong>Draw a line on the floor.</strong> The robot follows it with pure pursuit, the controller I used in AirTrace.</p>
       <p class="readout"><span>Heading error <b id="err">0°</b></span><span>Line left <b id="left">100%</b></span></p>
-      <p class="buttons"><button type="button" id="drive">Drive</button><button type="button" id="reset">Reset line</button></p>
+      <p class="buttons"><button type="button" id="drive" data-stop="Stop">Drive</button><button type="button" id="reset">Reset line</button></p>
     </div>
   </div>
 </div>
@@ -252,6 +256,6 @@
     <figcaption>Me with MEGA, a humanoid robot I met at an event.</figcaption>
   </figure>
 </footer>
-<script src="robot.js?v=2"></script>
+<script src="robot.js?v=3"></script>
 </body>
 </html>
